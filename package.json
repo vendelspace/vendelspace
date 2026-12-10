@@ -1,0 +1,11 @@
+{
+  "name": "vendel-space",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @vendel/web",
+    "build": "npm run build -w @vendel/web",
+    "lint": "npm run lint -w @vendel/web"
+  },
+  "engines": { "node": ">=20" }
+}

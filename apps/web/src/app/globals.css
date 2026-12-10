@@ -1,0 +1,14 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0b10; color: #f2f2f5; font-family: system-ui, -apple-system, sans-serif; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 12vh 24px; text-align: center; }
+.badge { display: inline-block; padding: 4px 12px; border: 1px solid #333; border-radius: 99px; font-size: 13px; color: #aaa; }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 20px 0 12px; }
+.sub { color: #a0a0aa; margin-bottom: 32px; }
+.form { display: grid; gap: 12px; }
+input { padding: 14px; border-radius: 10px; border: 1px solid #2a2a33; background: #14141b; color: inherit; font-size: 16px; }
+button { padding: 14px; border-radius: 10px; border: 0; background: #7c5cff; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.hp { position: absolute; left: -9999px; }
+.err { color: #ff7a7a; margin: 0; }
+.ok { color: #6ee7a0; font-size: 18px; }
