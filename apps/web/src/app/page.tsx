@@ -1,5 +1,5 @@
 import { ThemeToggle } from "./theme-toggle";
-import { Check, Server } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Server } from "lucide-react";
 import { DELIVERY } from "@/lib/site";
 import { JoinButton, WaitlistDialog } from "./waitlist-dialog";
 import { Why } from "./why";
@@ -46,9 +46,32 @@ const included = ["Dedicated Linux server", "Agent installed & configured", "Ful
 
 const nav = [
   ["#pricing", "Pricing"],
-  ["#how", "How it works"],
   ["#privacy", "Your privacy"],
+  ["#how", "How it works"],
 ];
+
+// Only links that lead somewhere. The design also lists pages that do not exist yet
+// (dashboard, help, terms, privacy policy and others): add them here once built.
+const footerColumns = [
+  {
+    title: "Product",
+    links: [
+      ["#pricing", "Plans & pricing"],
+      ["#waitlist", "Get your agent"],
+      ["#waitlist", "Early access"],
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      ["#features", "Delivery"],
+      ["#how", "How it works"],
+    ],
+  },
+  { title: "Company", links: [["#privacy", "Your privacy"]] },
+];
+
+const arrow = <ArrowRight size={14} aria-hidden="true" />;
 
 function Brand() {
   return (
@@ -92,9 +115,9 @@ export default function Home() {
             from Telegram.
           </p>
           <div className="actions">
-            <JoinButton className="btn btn-primary btn-lg">Order your Agent server →</JoinButton>
+            <JoinButton className="btn btn-primary btn-lg">Order your Agent server {arrow}</JoinButton>
             <a href="#how" className="btn btn-outline btn-lg">
-              See how it works →
+              See how it works {arrow}
             </a>
           </div>
 
@@ -167,9 +190,8 @@ export default function Home() {
         <section className="section container" id="features">
           <p className="eyebrow">Features</p>
           <h2>
-            Everything an agent needs.
-            <br />
-            Nothing it doesn&apos;t.
+            Everything an agent <br />
+            needs. Nothing it doesn&apos;t.
           </h2>
           <div className="features">
             <div className="delivery">
@@ -218,7 +240,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <JoinButton className={`btn ${plan.featured ? "btn-primary" : "btn-outline"}`}>Choose plan →</JoinButton>
+                  <JoinButton className={`btn ${plan.featured ? "btn-primary" : "btn-outline"}`}>Choose plan {arrow}</JoinButton>
                 </li>
               ))}
             </ul>
@@ -234,7 +256,7 @@ export default function Home() {
           <h2>An agent that works on your terms.</h2>
           <p>Choose your server, or join the early list.</p>
           <div className="actions">
-            <JoinButton className="btn btn-primary btn-cta">Order your agent →</JoinButton>
+            <JoinButton className="btn btn-primary btn-cta">Order your agent {arrow}</JoinButton>
             <JoinButton className="btn btn-outline btn-cta">Join waitlist</JoinButton>
           </div>
         </section>
@@ -250,14 +272,21 @@ export default function Home() {
                 <br />
                 Your agent. Your control.
               </p>
+              <JoinButton className="footer-join">
+                Make it yours
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </JoinButton>
             </div>
-            <nav aria-label="Footer">
-              {[...nav, ["#waitlist", "Early access"]].map(([href, label]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-            </nav>
+            {footerColumns.map(({ title, links }) => (
+              <nav key={title} aria-label={title}>
+                <p className="eyebrow">{title}</p>
+                {links.map(([href, label]) => (
+                  <a key={label} href={href}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            ))}
           </div>
           <p className="wordmark" aria-hidden="true">
             VENDEL SPACE

@@ -21,6 +21,7 @@ export function Why({ delivery }: { delivery: string }) {
             {[0, 1, 2].map((i) => (
               <div className="rack" key={i}>
                 <Server size={20} />
+                <span />
                 <i />
               </div>
             ))}
