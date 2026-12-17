@@ -1,8 +1,10 @@
 import { ThemeToggle } from "./theme-toggle";
-import { WaitlistCta } from "./waitlist-cta";
+import { Check, Server } from "lucide-react";
+import { JoinButton, WaitlistDialog } from "./waitlist-dialog";
+import { Why } from "./why";
 
-// Not confirmed yet. Change it here and it updates everywhere on the page.
-const DELIVERY = "24–48 hours";
+// Time from confirmed payment to the agent's first reply.
+const DELIVERY = "24 hours";
 
 const marquee = [
   "Root access",
@@ -14,15 +16,6 @@ const marquee = [
   "No shared tenants",
   `Delivery ${DELIVERY}`,
   "Zero credentials kept",
-];
-
-const reasons = [
-  ["It's actually yours.", "A dedicated machine, not a slot in someone's cloud. You hold root, we keep no credentials."],
-  ["Ready without the setup.", `Pay, and your agent answers its first message in ${DELIVERY}. No setup guides.`],
-  [
-    "One price. No surprises.",
-    "A clear monthly price for the server and the agent. Renewal and cancellation terms are confirmed before payment.",
-  ],
 ];
 
 const steps = [
@@ -41,9 +34,19 @@ const features = [
   ["Human support", "A real team when you get stuck — not a ticket queue."],
 ];
 
+// Names, prices and specs are not confirmed yet. Fill them in here.
+const plans = [1, 2, 3].map((n) => ({
+  name: `Plan 0${n}`,
+  price: "Price soon",
+  spec: "Specs to be announced",
+  featured: n === 2,
+}));
+
+const included = ["Dedicated Linux server", "Agent installed & configured", "Full root access", "Telegram agent chat"];
+
 const nav = [
+  ["#pricing", "Pricing"],
   ["#how", "How it works"],
-  ["#features", "Features"],
   ["#privacy", "Your privacy"],
 ];
 
@@ -71,17 +74,16 @@ export default function Home() {
           </nav>
           <div className="header-actions">
             <ThemeToggle />
-            <a href="#waitlist" className="btn btn-primary">
+            <JoinButton className="btn btn-primary">
               Get your agent
               <img src="/arrow-up-right.svg" alt="" width={16} height={16} />
-            </a>
+            </JoinButton>
           </div>
         </div>
       </header>
 
       <main>
         <section className="hero">
-          <p className="badge">Phase 1 · Now taking early orders</p>
           <h1>
             Your own AI agent. <span>On your own server.</span>
           </h1>
@@ -90,9 +92,7 @@ export default function Home() {
             from Telegram.
           </p>
           <div className="actions">
-            <a href="#waitlist" className="btn btn-primary btn-lg">
-              Order your agent →
-            </a>
+            <JoinButton className="btn btn-primary btn-lg">Order your Agent server →</JoinButton>
             <a href="#how" className="btn btn-outline btn-lg">
               See how it works →
             </a>
@@ -144,23 +144,7 @@ export default function Home() {
           ))}
         </div>
 
-        <section className="section container">
-          <p className="eyebrow">Why Vendel</p>
-          <h2>
-            Stop renting intelligence.
-            <br />
-            Start owning it.
-          </h2>
-          <ol className="reasons">
-            {reasons.map(([title, text], i) => (
-              <li key={title}>
-                <span className="num">0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <Why delivery={DELIVERY} />
 
         <section className="band" id="how">
           <div className="section container">
@@ -207,11 +191,50 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="pricing" id="pricing">
+          <div className="section container">
+            <p className="eyebrow">Pricing / Monthly plans</p>
+            <h2>Your server. Your choice.</h2>
+            <p className="sub">
+              Every plan includes a dedicated server, Hermes or OpenClaw, full root access and delivery in {DELIVERY}.
+            </p>
+            <ul className="plans">
+              {plans.map((plan, i) => (
+                <li key={plan.name}>
+                  <p className="plan-tag">
+                    0{i + 1} / Agent VPS <Server size={16} aria-hidden="true" />
+                  </p>
+                  <h3>{plan.name}</h3>
+                  <p className="muted">{plan.spec}</p>
+                  <p className="price">
+                    {plan.price} <span>/ month</span>
+                  </p>
+                  <ul>
+                    {included.map((item) => (
+                      <li key={item}>
+                        <Check size={14} aria-hidden="true" /> {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <JoinButton className={`btn ${plan.featured ? "btn-primary" : "btn-outline"}`}>Choose plan →</JoinButton>
+                </li>
+              ))}
+            </ul>
+            <p className="fineprint">
+              Plan names, prices and specifications are awaiting confirmation. Choosing a plan adds you to the waitlist;
+              no payment is taken.
+            </p>
+          </div>
+        </section>
+
         <section className="cta" id="waitlist">
           <p className="eyebrow">The next step</p>
           <h2>An agent that works on your terms.</h2>
           <p>Choose your server, or join the early list.</p>
-          <WaitlistCta />
+          <div className="actions">
+            <JoinButton className="btn btn-primary btn-cta">Order your agent →</JoinButton>
+            <JoinButton className="btn btn-outline btn-cta">Join waitlist</JoinButton>
+          </div>
         </section>
       </main>
 
@@ -243,6 +266,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <WaitlistDialog />
     </>
   );
 }
