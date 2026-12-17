@@ -16,22 +16,29 @@ const TARGETS = [
   ".footer-top",
 ].join(",");
 
-/** Fades blocks in as they scroll into view. Without JS everything stays visible. */
+/**
+ * Fades blocks in every time they scroll into view, from either direction, and replays the
+ * hero. Without JS everything stays visible.
+ */
 export function Reveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
+    const elements = document.querySelectorAll<HTMLElement>(TARGETS);
+    const hero = document.querySelector<HTMLElement>(".hero");
+
+    // Plays a block once it is a little way inside the screen.
+    const enter = new IntersectionObserver(
       (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
+        for (const { isIntersecting, target, boundingClientRect } of entries) {
           const el = target as HTMLElement;
-          observer.unobserve(el);
+          if (!isIntersecting || el.classList.contains("seen")) continue;
+          const from = boundingClientRect.top < window.innerHeight / 2 ? "0 -24px" : "0 24px";
           const index = Array.from(el.parentElement!.children).indexOf(el);
           // `translate`, not `transform`: the raised bento card already uses transform.
           el.animate(
             [
-              { opacity: 0, translate: "0 24px" },
+              { opacity: 0, translate: from },
               { opacity: 1, translate: "0 0" },
             ],
             { duration: 600, delay: Math.min(index, 4) * 90, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" },
@@ -40,19 +47,37 @@ export function Reveal() {
           el.classList.add("seen");
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "-8% 0px" },
     );
 
-    const elements = document.querySelectorAll<HTMLElement>(TARGETS);
-    elements.forEach((el) => {
-      // Hide only what is still below the screen, so nothing already visible flashes.
-      if (el.getBoundingClientRect().top > window.innerHeight) el.style.opacity = "0";
-      observer.observe(el);
+    // Resets it only after it has left the screen completely, so nothing blinks at the edges.
+    const leave = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        const el = target as HTMLElement;
+        if (el === hero) {
+          // Removing .away restarts the CSS animations inside the hero.
+          el.classList.toggle("away", !isIntersecting);
+        } else if (!isIntersecting) {
+          el.style.opacity = "0";
+          el.classList.remove("seen");
+        }
+      }
     });
 
+    elements.forEach((el) => {
+      enter.observe(el);
+      leave.observe(el);
+    });
+    if (hero) leave.observe(hero);
+
     return () => {
-      observer.disconnect();
-      elements.forEach((el) => (el.style.opacity = ""));
+      enter.disconnect();
+      leave.disconnect();
+      hero?.classList.remove("away");
+      elements.forEach((el) => {
+        el.style.opacity = "";
+        el.classList.remove("seen");
+      });
     };
   }, []);
 
