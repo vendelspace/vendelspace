@@ -207,6 +207,71 @@ h2 { margin-top: 16px; font-size: clamp(34px, 5vw, 60px); font-weight: 600; line
   .header-actions .btn { display: none; }
 }
 
+/* Motion. Scroll reveals live in reveal.tsx, which adds .seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .lead, .hero .actions, .demo { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero .lead { animation-delay: .1s; }
+  .hero .actions { animation-delay: .2s; }
+  .demo { animation-delay: .35s; }
+
+  /* Terminal prints its lines, then the chat plays out. */
+  .terminal dl div, .chat .msg { animation: rise .45s ease-out both; }
+  .terminal dl div:nth-child(1) { animation-delay: .7s; }
+  .terminal dl div:nth-child(2) { animation-delay: .85s; }
+  .terminal dl div:nth-child(3) { animation-delay: 1s; }
+  .terminal dl div:nth-child(4) { animation-delay: 1.15s; }
+  .terminal dl div:nth-child(5) { animation-delay: 1.3s; }
+  .progress { animation: wipe 1.4s ease-in-out 1.3s both; }
+  .chat .msg:nth-child(2) { animation-delay: 1.2s; }
+  .chat .msg:nth-child(3) { animation-delay: 2.1s; }
+  .chat .msg:nth-child(4) { animation-delay: 3s; }
+  .chat .msg:nth-child(5) { animation-delay: 3.9s; }
+  .online { animation: pulse 2s ease-in-out infinite; }
+  .caret { animation: blink 1.1s steps(1) infinite; }
+
+  /* Illustrations inside the "Why" cards. */
+  .seen .mini-chat .msg, .seen .connected, .seen .path li { animation: rise .45s ease-out both; }
+  .seen .mini-chat .msg.me { animation-delay: .5s; }
+  .seen .mini-chat .msg:not(.me) { animation-delay: 1.2s; }
+  .seen .connected { animation-delay: 1.8s; }
+  .seen .path li:nth-child(1) { animation-delay: .4s; }
+  .seen .path li:nth-child(2) { animation-delay: .7s; }
+  .seen .path li:nth-child(3) { animation-delay: 1s; }
+  .seen .path li:nth-child(4) { animation-delay: 1.3s; }
+  .seen .bars i { transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .seen .bars i:nth-child(n + 8) { animation-delay: .15s; }
+  .seen .bars i:nth-child(n + 15) { animation-delay: .3s; }
+  .rack i { animation: pulse 1.8s ease-in-out infinite; }
+  .rack:nth-child(2) i { animation-delay: .4s; }
+  .rack:nth-child(3) i { animation-delay: .8s; }
+  .hub .core { animation: beat 2.4s ease-in-out infinite; }
+
+  .meter i { animation: wave 1.8s ease-in-out infinite; }
+
+  /* Hover and press. */
+  .btn { transition: opacity .15s, translate .15s; }
+  .btn:not(:disabled):hover { translate: 0 -2px; }
+  .btn:not(:disabled):active { translate: 0 0; }
+  .btn img { transition: translate .15s; }
+  .btn:hover img { translate: 2px -2px; }
+  .bento > li, .plans > li { transition: border-color .2s, translate .2s; }
+  .bento > li:hover, .plans > li:hover { translate: 0 -4px; border-color: var(--muted); }
+
+  .modal[open] { animation: pop .22s ease-out; }
+  .modal[open]::backdrop { animation: fade .22s ease-out; }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes beat { 50% { scale: 1.08; } }
+@keyframes wave { 50% { opacity: 1; } }
+@keyframes pop { from { opacity: 0; translate: 0 12px; scale: .97; } }
+@keyframes fade { from { opacity: 0; } }
+.caret { display: inline-block; width: 7px; height: 13px; vertical-align: text-bottom; background: var(--fg); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee ul { animation: none; }

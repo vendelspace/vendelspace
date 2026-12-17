@@ -1,10 +1,10 @@
 import { ThemeToggle } from "./theme-toggle";
 import { Check, Server } from "lucide-react";
+import { DELIVERY } from "@/lib/site";
 import { JoinButton, WaitlistDialog } from "./waitlist-dialog";
 import { Why } from "./why";
+import { Reveal } from "./reveal";
 
-// Time from confirmed payment to the agent's first reply.
-const DELIVERY = "24 hours";
 
 const marquee = [
   "Root access",
@@ -116,12 +116,14 @@ export default function Home() {
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
-                    <dd>{v}</dd>
+                    <dd className={k === "state" ? "online" : undefined}>{v}</dd>
                   </div>
                 ))}
               </dl>
               <div className="progress" />
-              <p className="muted">$</p>
+              <p className="muted">
+                $ <span className="caret" aria-hidden="true" />
+              </p>
             </div>
             <div className="chat">
               <p className="chat-title">Telegram · @VendelAgentBot</p>
@@ -176,7 +178,7 @@ export default function Home() {
               <p className="mono muted">from confirmed payment to your agent&apos;s first reply.</p>
               <div className="meter" aria-hidden="true">
                 {Array.from({ length: 48 }, (_, i) => (
-                  <i key={i} style={{ opacity: 0.08 + (i % 12) * 0.072 }} />
+                  <i key={i} style={{ opacity: 0.08 + (i % 12) * 0.072, animationDelay: `${(i % 12) * 0.15}s` }} />
                 ))}
               </div>
             </div>
@@ -268,6 +270,7 @@ export default function Home() {
       </footer>
 
       <WaitlistDialog />
+      <Reveal />
     </>
   );
 }
